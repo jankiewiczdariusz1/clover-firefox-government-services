@@ -1,0 +1,49 @@
+{
+  "manifest_version": 2,
+  "name": "Clover – polskie usługi publiczne",
+  "version": "1.0.0",
+  "description": "Lokalny, kontrolowany most do pracy z mObywatelem, e-Urzędem Skarbowym i e-Doręczeniami w Firefox.",
+  "permissions": [
+    "tabs",
+    "storage",
+    "nativeMessaging",
+    "https://gov.pl/*",
+    "https://*.gov.pl/*",
+    "https://mf.gov.pl/*",
+    "https://*.mf.gov.pl/*"
+  ],
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://gov.pl/*",
+        "https://*.gov.pl/*",
+        "https://mf.gov.pl/*",
+        "https://*.mf.gov.pl/*"
+      ],
+      "js": ["runner.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_action": {
+    "default_title": "Clover – usługi publiczne",
+    "default_popup": "popup.html"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "clover-government-services@bastion-biznesu.pl",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "browsingActivity",
+          "websiteContent",
+          "personallyIdentifyingInfo",
+          "personalCommunications"
+        ]
+      }
+    }
+  }
+}

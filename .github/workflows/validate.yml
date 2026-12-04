@@ -1,0 +1,32 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate source
+        run: |
+          python -m json.tool extension/manifest.json >/dev/null
+          python -m py_compile native-host/native_host.py native-host/firefox_bridge_cli.py
+          bash -n native-host/install_native_host.sh native-host/verify_installation.sh scripts/build_extension.sh
+          node --check extension/background.js
+          node --check extension/runner.js
+          node --check extension/popup.js
+      - name: Mozilla lint
+        run: npx --yes web-ext lint --source-dir extension
+      - name: Build package
+        run: ./scripts/build_extension.sh
